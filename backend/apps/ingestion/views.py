@@ -4,8 +4,6 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.parsers import MultiPartParser, FormParser
 from django.core.files.storage import default_storage
-from django.conf import settings
-import os
 
 from .models import IngestionJob
 from .serializers import IngestionJobSerializer
@@ -24,6 +22,36 @@ class IngestionJobViewSet(viewsets.ReadOnlyModelViewSet):
         if job_status:
             qs = qs.filter(status=job_status)
         return qs
+
+    @action(detail=False, methods=['get'], url_path='sample-data')
+    def sample_data(self, request):
+        import os
+        from django.conf import settings
+        
+        # BASE_DIR is likely backend/, so we go up one level to BreatheESG
+        sample_dir = os.path.abspath(os.path.join(settings.BASE_DIR, '..', 'sample_data'))
+        
+        samples = []
+        if os.path.exists(sample_dir):
+            for filename in os.listdir(sample_dir):
+                filepath = os.path.join(sample_dir, filename)
+                if os.path.isfile(filepath):
+                    with open(filepath, 'r', encoding='utf-8') as f:
+                        content = f.read()
+                        
+                    source_type = 'SAP'
+                    if 'utility' in filename.lower():
+                        source_type = 'UTILITY'
+                    elif 'travel' in filename.lower():
+                        source_type = 'TRAVEL'
+                        
+                    samples.append({
+                        'filename': filename,
+                        'source_type': source_type,
+                        'content': content
+                    })
+                    
+        return Response(samples)
 
     @action(detail=False, methods=['post'], parser_classes=[MultiPartParser, FormParser])
     def upload(self, request):
@@ -55,30 +83,3 @@ class IngestionJobViewSet(viewsets.ReadOnlyModelViewSet):
             return Response({'error': 'Job creation failed'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
         return Response(IngestionJobSerializer(job).data)
-
-    @action(detail=False, methods=['get'], url_path='sample-data')
-    def sample_data(self, request):
-        sample_dir = settings.BASE_DIR.parent / 'sample_data'
-        samples = []
-        file_mapping = {
-            'sap_fuel_export.txt': 'SAP',
-            'utility_portal_export.csv': 'UTILITY',
-            'travel_export.csv': 'TRAVEL'
-        }
-        
-        try:
-            if sample_dir.exists():
-                for filename, source_type in file_mapping.items():
-                    file_path = sample_dir / filename
-                    if file_path.exists():
-                        with open(file_path, 'r', encoding='utf-8') as f:
-                            content = f.read()
-                        samples.append({
-                            'filename': filename,
-                            'source_type': source_type,
-                            'content': content
-                        })
-        except Exception as e:
-            pass
-            
-        return Response(samples)

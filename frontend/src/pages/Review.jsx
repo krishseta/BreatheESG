@@ -105,10 +105,10 @@ export default function Review() {
   }
 
   return (
-    <div className="flex flex-1 h-full min-h-0 gap-6 p-8">
+    <div className="flex flex-1 h-full min-h-0 gap-6">
       {/* Left List (W-1/3 to make it smaller as requested) */}
       <div className="w-1/3 flex flex-col bg-zinc-950 border border-zinc-800 min-w-[320px]">
-        <div className="p-4 border-b border-zinc-800 bg-zinc-950 shrink-0">
+        <div className="p-4 border-b border-zinc-800 bg-zinc-950">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-sm font-bold font-display text-zinc-100 uppercase tracking-widest flex items-center gap-2">
               <Database className="w-4 h-4 text-zinc-500" />
@@ -186,7 +186,7 @@ export default function Review() {
           comparisonRecordId ? (
             /* COMPARISON VIEW */
             <div className="flex flex-col h-full">
-              <div className="p-4 border-b border-zinc-800 flex justify-between items-center bg-zinc-950 shrink-0">
+              <div className="p-4 border-b border-zinc-800 flex justify-between items-center bg-zinc-950">
                 <h2 className="text-lg font-bold font-display text-zinc-100 uppercase tracking-widest flex items-center gap-2">
                   <SplitSquareHorizontal className="w-5 h-5 text-orange-500" />
                   Duplicate Comparison
@@ -233,7 +233,7 @@ export default function Review() {
                 </div>
               </div>
 
-              <div className="p-4 border-t border-zinc-800 bg-zinc-950 flex gap-3 shrink-0">
+              <div className="p-4 border-t border-zinc-800 bg-zinc-950 flex gap-3">
                 <button 
                   onClick={() => handleAction(selectedRecord.id, 'reject', `Rejected as duplicate of ${comparisonRecordId}`)}
                   className="flex-1 bg-zinc-950 hover:bg-red-500/10 text-red-500 border border-red-500/50 hover:border-red-500 font-bold uppercase tracking-widest text-[10px] py-3 transition-colors flex justify-center items-center gap-2"
@@ -253,7 +253,7 @@ export default function Review() {
           ) : (
             /* STANDARD RECORD DETAILS */
             <div className="flex flex-col h-full">
-              <div className="p-6 border-b border-zinc-800 bg-zinc-950 flex items-start justify-between shrink-0">
+              <div className="p-6 border-b border-zinc-800 bg-zinc-950 flex items-start justify-between">
                 <div>
                   <h2 className="text-xl font-bold font-display text-zinc-100 uppercase tracking-widest mb-2">Record Details</h2>
                   <p className="text-zinc-500 text-xs mono-data uppercase">UID: {selectedRecord.id}</p>
@@ -395,7 +395,7 @@ export default function Review() {
               </div>
 
               {selectedRecord.status !== 'LOCKED' && selectedRecord.status !== 'REJECTED' && (
-                <div className="p-4 border-t border-zinc-800 bg-zinc-950 flex gap-3 shrink-0">
+                <div className="p-4 border-t border-zinc-800 bg-zinc-950 flex gap-3">
                   {selectedRecord.status === 'APPROVED' ? (
                     <button 
                       onClick={() => handleAction(selectedRecord.id, 'lock', 'Manually locked after approval')}
