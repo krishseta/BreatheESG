@@ -1,0 +1,6 @@
+[build]
+builder = "nixpacks"
+buildCommand = "cd frontend && npm install && npm run build && cd ../backend && python manage.py collectstatic --noinput"
+
+[deploy]
+startCommand = "cd backend && gunicorn config.wsgi --bind 0.0.0.0:$PORT"

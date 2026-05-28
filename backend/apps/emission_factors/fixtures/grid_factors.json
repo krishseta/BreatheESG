@@ -1,0 +1,46 @@
+[
+  {
+    "model": "emission_factors.gridemissionfactor",
+    "pk": "0f670e28-7650-4224-bbcd-20cff2d87e14",
+    "fields": {
+      "country": "IN",
+      "grid_region": null,
+      "factor_kgco2e_per_kwh": "0.716000",
+      "source": "CEA India 2022-23",
+      "year": 2023
+    }
+  },
+  {
+    "model": "emission_factors.gridemissionfactor",
+    "pk": "3957ebcb-8c63-4c91-b3b3-8b7a69c0dff8",
+    "fields": {
+      "country": "GB",
+      "grid_region": null,
+      "factor_kgco2e_per_kwh": "0.177000",
+      "source": "DEFRA 2025",
+      "year": 2025
+    }
+  },
+  {
+    "model": "emission_factors.gridemissionfactor",
+    "pk": "8575a74e-5b12-4c6e-8d26-7f41d9dfd708",
+    "fields": {
+      "country": "US",
+      "grid_region": "WECC",
+      "factor_kgco2e_per_kwh": "0.294000",
+      "source": "EPA eGRID 2022",
+      "year": 2022
+    }
+  },
+  {
+    "model": "emission_factors.gridemissionfactor",
+    "pk": "f62edc9c-a292-4f7f-bf75-c9a7515d9cc0",
+    "fields": {
+      "country": "US",
+      "grid_region": "SERC",
+      "factor_kgco2e_per_kwh": "0.392000",
+      "source": "EPA eGRID 2022",
+      "year": 2022
+    }
+  }
+]

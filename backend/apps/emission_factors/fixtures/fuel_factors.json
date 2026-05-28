@@ -1,0 +1,62 @@
+[
+  {
+    "model": "emission_factors.emissionfactor",
+    "pk": "c9287f34-451e-450a-9d62-11c52a0a2df3",
+    "fields": {
+      "category": "Fuel Combustion",
+      "sub_category": "Diesel",
+      "unit": "L",
+      "factor_kgco2e": "2.570000",
+      "source": "DEFRA 2024",
+      "valid_from": "2024-01-01"
+    }
+  },
+  {
+    "model": "emission_factors.emissionfactor",
+    "pk": "41680d96-b337-4d92-bb8a-115f5e22eaee",
+    "fields": {
+      "category": "Fuel Combustion",
+      "sub_category": "Petrol",
+      "unit": "L",
+      "factor_kgco2e": "2.070000",
+      "source": "DEFRA 2024",
+      "valid_from": "2024-01-01"
+    }
+  },
+  {
+    "model": "emission_factors.emissionfactor",
+    "pk": "a7b3c2c1-bbd4-4cc4-9c92-d69a531d041e",
+    "fields": {
+      "category": "Fuel Combustion",
+      "sub_category": "Natural Gas",
+      "unit": "m3",
+      "factor_kgco2e": "2.040000",
+      "source": "DEFRA 2024",
+      "valid_from": "2024-01-01"
+    }
+  },
+  {
+    "model": "emission_factors.emissionfactor",
+    "pk": "2f61e8cf-a4d1-4475-a50d-8566a014a0fc",
+    "fields": {
+      "category": "Fuel Combustion",
+      "sub_category": "LPG",
+      "unit": "L",
+      "factor_kgco2e": "1.560000",
+      "source": "DEFRA 2024",
+      "valid_from": "2024-01-01"
+    }
+  },
+  {
+    "model": "emission_factors.emissionfactor",
+    "pk": "b8e4a1c2-33d5-4f1a-a987-7c6e2d3f4a5b",
+    "fields": {
+      "category": "Fuel Combustion",
+      "sub_category": "Heavy Fuel Oil",
+      "unit": "L",
+      "factor_kgco2e": "3.180000",
+      "source": "DEFRA 2024",
+      "valid_from": "2024-01-01"
+    }
+  }
+]

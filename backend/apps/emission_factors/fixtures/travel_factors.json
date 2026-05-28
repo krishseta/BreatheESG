@@ -1,0 +1,122 @@
+[
+  {
+    "model": "emission_factors.emissionfactor",
+    "pk": "a1b2c3d4-1111-4111-8111-111111111001",
+    "fields": {
+      "category": "Business Travel - Flight",
+      "sub_category": "Short-haul Economy",
+      "unit": "km",
+      "factor_kgco2e": "0.158000",
+      "source": "DEFRA 2024",
+      "valid_from": "2024-01-01"
+    }
+  },
+  {
+    "model": "emission_factors.emissionfactor",
+    "pk": "a1b2c3d4-1111-4111-8111-111111111002",
+    "fields": {
+      "category": "Business Travel - Flight",
+      "sub_category": "Short-haul Business",
+      "unit": "km",
+      "factor_kgco2e": "0.235000",
+      "source": "DEFRA 2024",
+      "valid_from": "2024-01-01"
+    }
+  },
+  {
+    "model": "emission_factors.emissionfactor",
+    "pk": "a1b2c3d4-1111-4111-8111-111111111003",
+    "fields": {
+      "category": "Business Travel - Flight",
+      "sub_category": "Long-haul Economy",
+      "unit": "km",
+      "factor_kgco2e": "0.195000",
+      "source": "DEFRA 2024",
+      "valid_from": "2024-01-01"
+    }
+  },
+  {
+    "model": "emission_factors.emissionfactor",
+    "pk": "a1b2c3d4-1111-4111-8111-111111111004",
+    "fields": {
+      "category": "Business Travel - Flight",
+      "sub_category": "Long-haul Business",
+      "unit": "km",
+      "factor_kgco2e": "0.429000",
+      "source": "DEFRA 2024",
+      "valid_from": "2024-01-01"
+    }
+  },
+  {
+    "model": "emission_factors.emissionfactor",
+    "pk": "a1b2c3d4-1111-4111-8111-111111111005",
+    "fields": {
+      "category": "Business Travel - Flight",
+      "sub_category": "Long-haul First",
+      "unit": "km",
+      "factor_kgco2e": "0.599000",
+      "source": "DEFRA 2024",
+      "valid_from": "2024-01-01"
+    }
+  },
+  {
+    "model": "emission_factors.emissionfactor",
+    "pk": "a1b2c3d4-1111-4111-8111-111111111006",
+    "fields": {
+      "category": "Business Travel - Hotel",
+      "sub_category": "UK",
+      "unit": "room-night",
+      "factor_kgco2e": "31.200000",
+      "source": "DEFRA 2024",
+      "valid_from": "2024-01-01"
+    }
+  },
+  {
+    "model": "emission_factors.emissionfactor",
+    "pk": "a1b2c3d4-1111-4111-8111-111111111007",
+    "fields": {
+      "category": "Business Travel - Hotel",
+      "sub_category": "Europe",
+      "unit": "room-night",
+      "factor_kgco2e": "22.800000",
+      "source": "DEFRA 2024",
+      "valid_from": "2024-01-01"
+    }
+  },
+  {
+    "model": "emission_factors.emissionfactor",
+    "pk": "a1b2c3d4-1111-4111-8111-111111111008",
+    "fields": {
+      "category": "Business Travel - Hotel",
+      "sub_category": "North America",
+      "unit": "room-night",
+      "factor_kgco2e": "41.600000",
+      "source": "DEFRA 2024",
+      "valid_from": "2024-01-01"
+    }
+  },
+  {
+    "model": "emission_factors.emissionfactor",
+    "pk": "a1b2c3d4-1111-4111-8111-111111111009",
+    "fields": {
+      "category": "Business Travel - Hotel",
+      "sub_category": null,
+      "unit": "room-night",
+      "factor_kgco2e": "18.400000",
+      "source": "DEFRA 2024",
+      "valid_from": "2024-01-01"
+    }
+  },
+  {
+    "model": "emission_factors.emissionfactor",
+    "pk": "180b7218-a3f2-494d-ab0b-4ec2f3a61e32",
+    "fields": {
+      "category": "Business Travel - Car",
+      "sub_category": null,
+      "unit": "km",
+      "factor_kgco2e": "0.192000",
+      "source": "DEFRA 2024",
+      "valid_from": "2024-01-01"
+    }
+  }
+]

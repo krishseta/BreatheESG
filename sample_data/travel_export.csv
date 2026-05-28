@@ -1,0 +1,21 @@
+Report ID,Report Name,Employee Name,Employee Email,Expense Type,Transaction Date,Vendor Name,City,Origin,Destination,Distance (km),Cabin Class,Nights,Submitted Amount,Currency,Reimbursable
+EXP-8821,Q1 Travel March,Jane Doe,jane@corp.com,Airfare,10/03/2024,Air India,Mumbai,BOM,LHR,7234,Economy,0,85000,INR,Y
+EXP-8821,Q1 Travel March,Jane Doe,jane@corp.com,Hotel,10/03/2024,Marriott London,London,,,,7,112000,INR,Y
+EXP-8822,Q1 Travel March,Raj Mehta,raj@corp.com,Airfare,12/03/2024,United Airlines,Delhi,DEL,SFO,,Business,0,210000,INR,Y
+EXP-8823,March Expenses,Priya Singh,priya@corp.com,Car Rental,15/03/2024,Hertz,Pune,,,45,,0,3200,INR,Y
+EXP-8821,Q1 Travel March,Jane Doe,jane@corp.com,Airfare,17/03/2024,British Airways,London,LHR,BOM,7234,Economy,0,0,INR,N
+EXP-8824,Q1 Travel March,Tom Wilson,tom@corp.com,Airfare,14/03/2024,British Airways,San Francisco,SFO,LHR,8600,First,0,350000,INR,Y
+EXP-8825,March Domestic,Sue Chen,sue@corp.com,Air Travel,15/03/2024,Air India,,BOM,DEL,,,0,15000,INR,Y
+EXP-8826,March Expenses,Alex Kim,alex@corp.com,Lodging,15/03/2024,Hilton NYC,New York,,,,3,45000,INR,Y
+EXP-8827,March Expenses,Mary Brown,mary@corp.com,Ground Transport,16/03/2024,,Pune,,,120,,0,8500,INR,Y
+EXP-8828,Q1 Travel March,Jane Doe,jane@corp.com,Airfare,18/03/2024,British Airways,,LHR,ZZZ,,,0,25000,INR,Y
+EXP-8829,Q1 Travel March,Raj Mehta,raj@corp.com,Accommodation,19/03/2024,Westin SF,San Francisco,,,,3,75000,INR,Y
+EXP-8830,March Expenses,Tom Wilson,tom@corp.com,Car Rental,21/03/2024,Enterprise,,,,80,,0,6000,INR,Y
+EXP-8831,March Domestic,Sue Chen,sue@corp.com,Airfare,23/03/2024,Air India,,DEL,BOM,1150,,0,12000,INR,Y
+EXP-8832,March Expenses,Alex Kim,alex@corp.com,Hotel,25/03/2024,,Delhi,,,,1,15000,INR,Y
+EXP-8833,March Expenses,Mary Brown,mary@corp.com,Taxi,26/03/2024,Ola,Pune,,,30,,0,800,INR,Y
+EXP-8834,Q2 Travel April,Jane Doe,jane@corp.com,Airfare,28/03/2024,United Airlines,Mumbai,BOM,SFO,,Economy,0,120000,INR,Y
+EXP-8835,Q2 Travel April,Raj Mehta,raj@corp.com,Airfare,01/04/2024,Air India,San Francisco,SFO,DEL,12300,Business,0,180000,INR,Y
+EXP-8836,Q2 Travel April,Tom Wilson,tom@corp.com,Hotel,03/04/2024,The Savoy,London,,,,2,90000,INR,Y
+EXP-8837,Q2 Travel April,Sue Chen,sue@corp.com,Airfare,06/04/2024,British Airways,Mumbai,BOM,LHR,,First,0,250000,INR,Y
+EXP-8838,April Expenses,Alex Kim,alex@corp.com,Uber,08/04/2024,Uber,Delhi,,,15,,0,450,INR,Y
