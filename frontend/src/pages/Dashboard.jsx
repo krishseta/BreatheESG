@@ -31,7 +31,8 @@ export default function Dashboard() {
   })
 
   return (
-    <div className="space-y-8 max-w-7xl mx-auto">
+    <div className="h-full overflow-y-auto custom-scrollbar p-8">
+      <div className="space-y-8 max-w-7xl mx-auto">
       <header className="flex justify-between items-end border-b border-zinc-800 pb-4">
         <div>
           <h1 className="text-2xl font-bold font-display text-zinc-100 uppercase tracking-wide mb-1">Platform Overview</h1>
@@ -94,6 +95,7 @@ export default function Dashboard() {
           </div>
         </div>
       )}
+      </div>
     </div>
   )
 }

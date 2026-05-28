@@ -1,12 +1,21 @@
-import { useState } from 'react'
-import { UploadCloud, CheckCircle2, AlertTriangle, Loader2 } from 'lucide-react'
-import { useMutation } from '@tanstack/react-query'
+import { useState, useRef } from 'react'
+import { UploadCloud, CheckCircle2, AlertTriangle, Loader2, FileText, GripVertical } from 'lucide-react'
+import { useQuery, useMutation } from '@tanstack/react-query'
 import api from '../lib/api'
 import { cn } from '../lib/utils'
 
 export default function Upload() {
   const [file, setFile] = useState(null)
   const [sourceType, setSourceType] = useState('SAP')
+  const fileInputRef = useRef(null)
+
+  const { data: sampleData = [] } = useQuery({
+    queryKey: ['sampleData'],
+    queryFn: async () => {
+      const res = await api.get('/ingestion/sample-data/')
+      return res.data
+    }
+  })
 
   const uploadMutation = useMutation({
     mutationFn: async (formData) => {
@@ -27,14 +36,15 @@ export default function Upload() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8">
-      <header className="border-b border-zinc-800 pb-4">
+    <div className="h-full flex flex-col p-8">
+      <header className="border-b border-zinc-800 pb-4 shrink-0">
         <h1 className="text-2xl font-bold font-display text-zinc-100 uppercase tracking-wide mb-1">Data Ingestion</h1>
         <p className="text-sm text-zinc-500 mono-data">SELECT_SOURCE &gt; UPLOAD_FILE &gt; NORMALIZE</p>
       </header>
 
-      <div className="bg-zinc-950 border border-zinc-800 p-8">
-        <form onSubmit={handleSubmit} className="space-y-8">
+      <div className="flex-1 overflow-y-auto custom-scrollbar py-8 pr-4 space-y-8 min-h-0">
+        <div className="bg-zinc-950 border border-zinc-800 p-8">
+          <form onSubmit={handleSubmit} className="space-y-8 max-w-4xl">
           <div>
             <label className="block text-xs font-bold text-zinc-500 uppercase tracking-widest mb-3">Data Source Type</label>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -58,11 +68,30 @@ export default function Upload() {
 
           <div>
             <label className="block text-xs font-bold text-zinc-500 uppercase tracking-widest mb-3">Upload File</label>
-            <div className="border border-dashed border-zinc-700 p-12 text-center hover:border-zinc-500 transition-colors bg-zinc-900/20 relative group cursor-pointer">
+            <div 
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e) => {
+                e.preventDefault()
+                const sampleFilename = e.dataTransfer.getData('sampleFilename')
+                if (sampleFilename) {
+                  const sample = sampleData.find(s => s.filename === sampleFilename)
+                  if (sample) {
+                    const synthesizedFile = new File([sample.content], sample.filename, { type: sample.filename.endsWith('csv') ? 'text/csv' : 'text/plain' })
+                    setFile(synthesizedFile)
+                    setSourceType(sample.source_type)
+                  }
+                } else if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                  setFile(e.dataTransfer.files[0])
+                }
+              }}
+              onClick={() => fileInputRef.current?.click()}
+              className="border border-dashed border-zinc-700 p-12 text-center hover:border-zinc-500 transition-colors bg-zinc-900/20 cursor-pointer group"
+            >
               <input 
+                ref={fileInputRef}
                 type="file" 
                 onChange={(e) => setFile(e.target.files[0])}
-                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20"
+                className="hidden"
               />
               <div className="flex flex-col items-center justify-center space-y-4">
                 <div className="p-3 border border-zinc-800 bg-zinc-950 text-zinc-500 group-hover:text-zinc-300 transition-colors">
@@ -118,6 +147,46 @@ export default function Upload() {
           </div>
         </div>
       )}
+
+      {/* Sample Data Visualizer */}
+      {sampleData.length > 0 && (
+        <div className="bg-zinc-950 border border-zinc-800 p-8">
+          <header className="mb-6 pb-4 border-b border-zinc-800 flex items-center justify-between">
+            <div>
+              <h2 className="text-lg font-bold font-display text-zinc-100 uppercase tracking-wide">Sample Data Explorer</h2>
+              <p className="text-xs text-zinc-500 mono-data mt-1">DRAG_AND_DROP_TO_UPLOAD</p>
+            </div>
+          </header>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {sampleData.map(sample => (
+              <div 
+                key={sample.filename}
+                draggable
+                onDragStart={(e) => {
+                  e.dataTransfer.setData('sampleFilename', sample.filename)
+                }}
+                className="border border-zinc-800 bg-zinc-900 cursor-grab active:cursor-grabbing hover:border-zinc-500 transition-colors group flex flex-col shadow-xl shadow-black/20"
+              >
+                <div className="p-3 border-b border-zinc-800 flex items-center gap-3 bg-zinc-950">
+                  <GripVertical className="w-4 h-4 text-zinc-600 group-hover:text-zinc-300 transition-colors" />
+                  <FileText className="w-4 h-4 text-orange-500" />
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-zinc-300 tracking-wide truncate">{sample.filename}</p>
+                    <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest mt-0.5">{sample.source_type}</p>
+                  </div>
+                </div>
+                <div className="p-4 text-[10px] mono-data text-zinc-400 overflow-hidden h-32 relative bg-zinc-900/50">
+                  <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-zinc-900 to-transparent z-10" />
+                  <pre className="whitespace-pre-wrap opacity-70">
+                    {sample.content.split('\n').slice(0, 10).join('\n')}
+                  </pre>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+      </div>
     </div>
   )
 }

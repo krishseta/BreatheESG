@@ -81,6 +81,8 @@ class RecordService:
             new_status = 'REJECTED'
         elif action == 'flag':
             new_status = 'FLAGGED'
+        elif action == 'lock':
+            new_status = 'LOCKED'
         else:
             raise ValueError("Invalid action")
             

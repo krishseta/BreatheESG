@@ -4,6 +4,8 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.parsers import MultiPartParser, FormParser
 from django.core.files.storage import default_storage
+from django.conf import settings
+import os
 
 from .models import IngestionJob
 from .serializers import IngestionJobSerializer
@@ -53,3 +55,30 @@ class IngestionJobViewSet(viewsets.ReadOnlyModelViewSet):
             return Response({'error': 'Job creation failed'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
         return Response(IngestionJobSerializer(job).data)
+
+    @action(detail=False, methods=['get'], url_path='sample-data')
+    def sample_data(self, request):
+        sample_dir = settings.BASE_DIR.parent / 'sample_data'
+        samples = []
+        file_mapping = {
+            'sap_fuel_export.txt': 'SAP',
+            'utility_portal_export.csv': 'UTILITY',
+            'travel_export.csv': 'TRAVEL'
+        }
+        
+        try:
+            if sample_dir.exists():
+                for filename, source_type in file_mapping.items():
+                    file_path = sample_dir / filename
+                    if file_path.exists():
+                        with open(file_path, 'r', encoding='utf-8') as f:
+                            content = f.read()
+                        samples.append({
+                            'filename': filename,
+                            'source_type': source_type,
+                            'content': content
+                        })
+        except Exception as e:
+            pass
+            
+        return Response(samples)
